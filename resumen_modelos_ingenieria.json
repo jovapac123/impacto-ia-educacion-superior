@@ -1,0 +1,211 @@
+{
+    "dataset_shape": [
+        2048,
+        17
+    ],
+    "unique_students": 128,
+    "attended_rows": 1866,
+    "mean_score_no_ai": 66.52150537634408,
+    "mean_score_with_ai": 73.89957264957265,
+    "reg_results": {
+        "Ridge Baseline": {
+            "RMSE": 11.37707739799319,
+            "MAE": 8.150361138160852,
+            "R2": 0.33051318677599484
+        },
+        "HistGradientBoosting": {
+            "RMSE": 11.32841511001716,
+            "MAE": 7.482061865811674,
+            "R2": 0.336228026477987
+        },
+        "Random Forest": {
+            "RMSE": 11.477973857850591,
+            "MAE": 8.017085123852615,
+            "R2": 0.3185859805049387
+        }
+    },
+    "clf_results": {
+        "Regresión Logística (Balanced)": {
+            "Accuracy": 0.7258485639686684,
+            "Precision": 0.7857142857142857,
+            "Recall": 0.559322033898305,
+            "F1": 0.6534653465346535,
+            "ROC_AUC": 0.7917283747463112,
+            "CM": [
+                [
+                    179,
+                    27
+                ],
+                [
+                    78,
+                    99
+                ]
+            ]
+        },
+        "HistGradientBoosting (Balanced)": {
+            "Accuracy": 0.7780678851174935,
+            "Precision": 0.8026315789473685,
+            "Recall": 0.6892655367231638,
+            "F1": 0.7416413373860182,
+            "ROC_AUC": 0.8495145631067962,
+            "CM": [
+                [
+                    176,
+                    30
+                ],
+                [
+                    55,
+                    122
+                ]
+            ]
+        },
+        "Random Forest (Balanced)": {
+            "Accuracy": 0.7571801566579635,
+            "Precision": 0.8442622950819673,
+            "Recall": 0.5819209039548022,
+            "F1": 0.6889632107023411,
+            "ROC_AUC": 0.8130108057703911,
+            "CM": [
+                [
+                    187,
+                    19
+                ],
+                [
+                    74,
+                    103
+                ]
+            ]
+        }
+    },
+    "xai_top_features": [
+        {
+            "Feature": "Prompt Refinement Depth Score",
+            "Importance": 0.47908189829130077
+        },
+        {
+            "Feature": "AI-Driven Problem-Solving Score",
+            "Importance": 0.34666770687240217
+        },
+        {
+            "Feature": "Content Richness Score",
+            "Importance": 0.21115651280813746
+        },
+        {
+            "Feature": "AI Response Complexity Score",
+            "Importance": 0.06272514224322509
+        },
+        {
+            "Feature": "AI Query Count",
+            "Importance": 0.05003553863873376
+        },
+        {
+            "Feature": "Structural Complexity Score",
+            "Importance": 0.013285030447108725
+        },
+        {
+            "Feature": "AI Access",
+            "Importance": 0.0119775301393221
+        },
+        {
+            "Feature": "Week",
+            "Importance": 0.0074681783282726675
+        },
+        {
+            "Feature": "AI Response Reliance Score",
+            "Importance": 0.0041531825719069325
+        },
+        {
+            "Feature": "Course",
+            "Importance": 0.0038365295450713877
+        },
+        {
+            "Feature": "AI Query Depth & Structure Score",
+            "Importance": 0.002981181536446431
+        },
+        {
+            "Feature": "AI Response Utility Score",
+            "Importance": 0.0008880792454785235
+        },
+        {
+            "Feature": "AI Query Efficiency Score",
+            "Importance": -0.0005437218863460824
+        },
+        {
+            "Feature": "Activity Type",
+            "Importance": -0.009794259824852181
+        }
+    ],
+    "clustering_k_eval": [
+        {
+            "k": 2,
+            "Silhouette": 0.272879301044339,
+            "Davies_Bouldin": 1.337368298144742
+        },
+        {
+            "k": 3,
+            "Silhouette": 0.273302061762133,
+            "Davies_Bouldin": 1.2824982203078645
+        },
+        {
+            "k": 4,
+            "Silhouette": 0.2152644368974665,
+            "Davies_Bouldin": 1.3937591088470174
+        },
+        {
+            "k": 5,
+            "Silhouette": 0.20926516584642452,
+            "Davies_Bouldin": 1.4047140614722537
+        }
+    ],
+    "cluster_stats": {
+        "Attendance_Rate": {
+            "0": 0.9310897435897436,
+            "1": 0.947265625,
+            "2": 0.7875
+        },
+        "AI_Access_Rate": {
+            "0": 0.46794871794871795,
+            "1": 0.4765625,
+            "2": 0.39
+        },
+        "Avg_Score": {
+            "0": 72.79461350615198,
+            "1": 69.2506081158425,
+            "2": 68.58020313020313
+        },
+        "Avg_Queries_When_AI": {
+            "0": 8.62347374847375,
+            "1": 15.254185267857142,
+            "2": 12.80704761904762
+        },
+        "Avg_Reliance": {
+            "0": 36.66101953601954,
+            "1": 57.06947544642857,
+            "2": 50.52552380952381
+        },
+        "Avg_Prompt_Refinement": {
+            "0": 47.69734432234433,
+            "1": 42.29799107142857,
+            "2": 45.94990476190476
+        },
+        "Avg_Efficiency": {
+            "0": 4.668269230769231,
+            "1": 2.9013671875,
+            "2": 2.76
+        }
+    },
+    "name_map": {
+        "0": "Estrategas de Alto Desempeño (Refinamiento Alto / Baja Dependencia)",
+        "1": "Dependientes de Respuesta IA (Alta Dependencia / Menor Eficiencia)",
+        "2": "Regulares / Asistencia e IA Moderada"
+    },
+    "counts": {
+        "Dependientes de Respuesta IA (Alta Dependencia / Menor Eficiencia)": 64,
+        "Estrategas de Alto Desempeño (Refinamiento Alto / Baja Dependencia)": 39,
+        "Regulares / Asistencia e IA Moderada": 25
+    },
+    "pca_variance": [
+        0.41600779806672444,
+        0.2727472498072375
+    ]
+}
