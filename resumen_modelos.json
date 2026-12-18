@@ -1,0 +1,138 @@
+{
+    "reg_results": {
+        "Ridge Baseline": {
+            "RMSE": 7.879272442534239,
+            "MAE": 5.925583229459211,
+            "R2": 0.08305009143883912
+        },
+        "HistGradientBoosting": {
+            "RMSE": 7.889297460108889,
+            "MAE": 5.928758108097922,
+            "R2": 0.08071528529692329
+        },
+        "Random Forest": {
+            "RMSE": 7.932829888576794,
+            "MAE": 5.945839214803762,
+            "R2": 0.0705422360345177
+        }
+    },
+    "clf_results": {
+        "Regresión Logística": {
+            "Accuracy": 0.8133,
+            "Precision": 0.7419158023184869,
+            "Recall": 0.45714285714285713,
+            "F1": 0.565712956501512,
+            "ROC_AUC": 0.809151984183893,
+            "CM": [
+                [
+                    6917,
+                    423
+                ],
+                [
+                    1444,
+                    1216
+                ]
+            ]
+        },
+        "HistGradientBoosting": {
+            "Accuracy": 0.8128,
+            "Precision": 0.7306791569086651,
+            "Recall": 0.4691729323308271,
+            "F1": 0.5714285714285714,
+            "ROC_AUC": 0.8094194443875355,
+            "CM": [
+                [
+                    6880,
+                    460
+                ],
+                [
+                    1412,
+                    1248
+                ]
+            ]
+        },
+        "Random Forest": {
+            "Accuracy": 0.8114,
+            "Precision": 0.7427854454203262,
+            "Recall": 0.44511278195488724,
+            "F1": 0.5566525622943113,
+            "ROC_AUC": 0.804772387371699,
+            "CM": [
+                [
+                    6930,
+                    410
+                ],
+                [
+                    1476,
+                    1184
+                ]
+            ]
+        }
+    },
+    "cluster_stats": {
+        "Pre_Semester_GPA": {
+            "0": 3.409763757495003,
+            "1": 3.383561495121616,
+            "2": 3.1903571045576404,
+            "3": 2.549332999383477
+        },
+        "Post_Semester_GPA": {
+            "0": 3.601152231845436,
+            "1": 3.6375403325546243,
+            "2": 3.3497009383378016,
+            "3": 2.734443973489519
+        },
+        "Weekly_GenAI_Hours": {
+            "0": 5.318267821452365,
+            "1": 6.154320461728734,
+            "2": 23.160231903485254,
+            "3": 6.104739519112208
+        },
+        "Traditional_Study_Hours": {
+            "0": 10.884844103930714,
+            "1": 12.877156795382714,
+            "2": 9.084084450402145,
+            "3": 10.935621917385944
+        },
+        "Skill_Retention_Score": {
+            "0": 70.8057748167888,
+            "1": 85.59055998350969,
+            "2": 70.888245308311,
+            "3": 73.412473027127
+        },
+        "Perceived_AI_Dependency": {
+            "0": 2.876415722851432,
+            "1": 3.1369382987494845,
+            "2": 6.241957104557641,
+            "3": 3.0728267570900125
+        },
+        "Tool_Diversity": {
+            "0": 1.9653564290473018,
+            "1": 3.7004259997251614,
+            "2": 2.7659517426273457,
+            "3": 2.776125154130703
+        },
+        "Anxiety_Level_During_Exams": {
+            "0": 3.83437708194537,
+            "1": 4.051394805551738,
+            "2": 5.998525469168901,
+            "3": 4.028282983970407
+        }
+    },
+    "name_map": {
+        "0": "Cluster 0: Usuarios Tácticos Selectivos (Buen GPA / Baja Diversidad)",
+        "1": "Cluster 1: Power Users Académicos (Máxima Retención / Alto Rendimiento)",
+        "2": "Cluster 2: Vulnerables Hiper-Dependientes (Hiper-IA / Alta Ansiedad)",
+        "3": "Cluster 3: Estudiantes en Rezago Previo (Bajo GPA Histórico / Nivelación)"
+    },
+    "counts": {
+        "Cluster 0: Usuarios Tácticos Selectivos (Buen GPA / Baja Diversidad)": 15010,
+        "Cluster 1: Power Users Académicos (Máxima Retención / Alto Rendimiento)": 14554,
+        "Cluster 3: Estudiantes en Rezago Previo (Bajo GPA Histórico / Nivelación)": 12976,
+        "Cluster 2: Vulnerables Hiper-Dependientes (Hiper-IA / Alta Ansiedad)": 7460
+    },
+    "pca_variance": [
+        0.25381426805612206,
+        0.23433039577550813
+    ]
+}
