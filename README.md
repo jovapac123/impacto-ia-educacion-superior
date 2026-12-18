@@ -1,25 +1,24 @@
-# Impacto del Uso de Asistentes de IA en la Educación Superior
+# Impacto del Uso de Asistentes de IA en la Educación Superior (v2.0)
 
-Proyecto integral de Ciencia de Datos y Machine Learning sobre una muestra de **50,000 estudiantes universitarios** para analizar el impacto académico, temporal y psicosocial del uso de asistentes de IA generativa.
+Proyecto integral de Ciencia de Datos y Machine Learning sobre una muestra de **50,000 estudiantes universitarios** para analizar, predecir y simular el impacto académico, temporal y psicosocial del uso de asistentes de IA generativa.
 
 ## Estructura del Proyecto
 
-- `execute_analysis.py`: Pipeline completo de preprocesamiento, entrenamiento y evaluación de modelos de Regresión, Clasificación y Clustering, además de generación de gráficos en `graficos/`.
+- `execute_analysis.py`: Pipeline v2.0 con ingeniería de características (`AI_Ratio`, `Total_Effort_Hours`, `GPA_Change`), modelos multi-target de Regresión y Clasificación balanceada, explicabilidad (XAI por permutación), clustering comparativo (K-Means vs. GMM) y serialización de modelos.
+- `app.py`: Aplicación web interactiva en **Streamlit** para simular el perfil de un estudiante en tiempo real.
 - `create_presentation.py`: Generación automatizada de la presentación ejecutiva en PowerPoint (`Presentacion_Impacto_IA_Educacion_Superior.pptx`).
+- `models/`: Modelos y preprocesadores entrenados exportados con `joblib`.
 - `resumen_modelos.json`: Métricas consolidadas de desempeño de todos los modelos evaluados.
-- `Reporte_Machine_Learning_IA_Educativa.md`: Reporte técnico con introducción, revisión de literatura, metodología, resultados, discusión y referencias.
-- `graficos/`: Visualizaciones exportadas a 300 DPI.
-
-## Pilares de Modelado Implementados
-
-1. **Regresión (Predicción Continua):** Estimación de horas semanales invertidas en IA (`Weekly_GenAI_Hours`) según tarea específica, carrera, suscripción y estudio tradicional (Ridge, HistGradientBoosting, Random Forest).
-2. **Clasificación (Detección de Riesgo / Percepción):** Predicción de impacto beneficioso vs. perjudicial (alto burnout o dependencia severa $\ge 7/10$) con métricas superiores al 81% de Accuracy y 0.809 de ROC-AUC.
-3. **Agrupamiento / Clustering (No Supervisado):** Segmentación mediante K-Means ($k=4$) y proyección PCA 2D en cuatro arquetipos estudiantiles para personalizar estrategias pedagógicas.
+- `graficos/`: Visualizaciones exportadas a 300 DPI (incluyendo XAI y evaluación de $k$).
+- **Documentación y Reportes:**
+  - `Reporte_General.md`: Reporte integral de investigación, metodología, resultados y conclusiones.
+  - `Reporte_de_Cambios.md`: Registro técnico de mejoras implementadas entre la versión v1.0 y v2.0.
+  - `Guia_Como_Funciona.md`: Guía técnica de arquitectura, flujo de datos y ejecución paso a paso.
 
 ## Instalación y Uso
 
 ```bash
 pip install -r requirements.txt
 python execute_analysis.py
-python create_presentation.py
+streamlit run app.py
 ```

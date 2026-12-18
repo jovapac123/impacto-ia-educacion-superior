@@ -5,10 +5,10 @@
             "MAE": 5.925583229459211,
             "R2": 0.08305009143883912
         },
-        "HistGradientBoosting": {
-            "RMSE": 7.889297460108889,
-            "MAE": 5.928758108097922,
-            "R2": 0.08071528529692329
+        "HistGradientBoosting (Tuned)": {
+            "RMSE": 7.870940591849094,
+            "MAE": 5.915340184113715,
+            "R2": 0.08498830348076547
         },
         "Random Forest": {
             "RMSE": 7.932829888576794,
@@ -16,58 +16,183 @@
             "R2": 0.0705422360345177
         }
     },
+    "multi_reg_results": {
+        "Skill_Retention_Score": {
+            "Ridge": {
+                "RMSE": 12.0077509630364,
+                "MAE": 9.703062951579122,
+                "R2": 0.1820381239736062
+            },
+            "HistGradientBoosting": {
+                "RMSE": 11.711038103006695,
+                "MAE": 9.472412389313304,
+                "R2": 0.22196254258738146
+            }
+        },
+        "GPA_Change": {
+            "Ridge": {
+                "RMSE": 0.15733332444871337,
+                "MAE": 0.12372468395034945,
+                "R2": 0.2796893510921763
+            },
+            "HistGradientBoosting": {
+                "RMSE": 0.1417165472826083,
+                "MAE": 0.11145507417891745,
+                "R2": 0.4155874653599759
+            }
+        }
+    },
     "clf_results": {
-        "Regresión Logística": {
-            "Accuracy": 0.8133,
-            "Precision": 0.7419158023184869,
-            "Recall": 0.45714285714285713,
-            "F1": 0.565712956501512,
-            "ROC_AUC": 0.809151984183893,
+        "Regresión Logística (Balanced)": {
+            "Accuracy": 0.7669,
+            "Precision": 0.550321199143469,
+            "Recall": 0.6763157894736842,
+            "F1": 0.6068476977567887,
+            "ROC_AUC": 0.8096236504066707,
+            "CV_AUC": 0.8180127945979011,
             "CM": [
                 [
-                    6917,
-                    423
+                    5870,
+                    1470
                 ],
                 [
-                    1444,
-                    1216
+                    861,
+                    1799
                 ]
             ]
         },
-        "HistGradientBoosting": {
-            "Accuracy": 0.8128,
-            "Precision": 0.7306791569086651,
-            "Recall": 0.4691729323308271,
-            "F1": 0.5714285714285714,
-            "ROC_AUC": 0.8094194443875355,
+        "HistGradientBoosting (Balanced)": {
+            "Accuracy": 0.7687,
+            "Precision": 0.5550618851158362,
+            "Recall": 0.6575187969924812,
+            "F1": 0.6019617965926691,
+            "ROC_AUC": 0.8098910081743869,
+            "CV_AUC": 0.8163457113311718,
             "CM": [
                 [
-                    6880,
-                    460
+                    5938,
+                    1402
                 ],
                 [
-                    1412,
-                    1248
+                    911,
+                    1749
                 ]
             ]
         },
-        "Random Forest": {
-            "Accuracy": 0.8114,
-            "Precision": 0.7427854454203262,
-            "Recall": 0.44511278195488724,
-            "F1": 0.5566525622943113,
-            "ROC_AUC": 0.804772387371699,
+        "Random Forest (Balanced)": {
+            "Accuracy": 0.7807,
+            "Precision": 0.5809920221990982,
+            "Recall": 0.6296992481203008,
+            "F1": 0.6043658668591015,
+            "ROC_AUC": 0.8060644629284383,
+            "CV_AUC": 0.811036022583768,
             "CM": [
                 [
-                    6930,
-                    410
+                    6132,
+                    1208
                 ],
                 [
-                    1476,
-                    1184
+                    985,
+                    1675
                 ]
             ]
         }
+    },
+    "burnout_multiclass": {
+        "Accuracy": 0.5161,
+        "F1_Macro": 0.5207838922882857,
+        "F1_Weighted": 0.5058003415454617,
+        "Classes": [
+            "High",
+            "Low",
+            "Medium"
+        ]
+    },
+    "xai_top_features": [
+        {
+            "Feature": "Weekly_GenAI_Hours",
+            "Importance": 0.13823943559960566
+        },
+        {
+            "Feature": "Total_Effort_Hours",
+            "Importance": 0.056062089191102206
+        },
+        {
+            "Feature": "Traditional_Study_Hours",
+            "Importance": 0.040634890998484496
+        },
+        {
+            "Feature": "Year_of_Study",
+            "Importance": 0.02303423170054677
+        },
+        {
+            "Feature": "Pre_Semester_GPA",
+            "Importance": 0.006927140717086
+        },
+        {
+            "Feature": "Institutional_Policy",
+            "Importance": 0.0031416527955610007
+        },
+        {
+            "Feature": "AI_Ratio",
+            "Importance": 0.0016907963436620266
+        },
+        {
+            "Feature": "Paid_Subscription",
+            "Importance": 0.0015480833609432532
+        },
+        {
+            "Feature": "Primary_Use_Case",
+            "Importance": 0.0014760417482198918
+        },
+        {
+            "Feature": "Tool_Diversity",
+            "Importance": 0.0011258506909412214
+        },
+        {
+            "Feature": "Prompt_Engineering_Skill",
+            "Importance": 0.0010085582205423328
+        },
+        {
+            "Feature": "Major_Category",
+            "Importance": 0.00046673003205828235
+        }
+    ],
+    "clustering_k_eval": [
+        {
+            "k": 2,
+            "Inertia": 38990.9608724295,
+            "Silhouette": 0.16769344160515504,
+            "Davies_Bouldin": 2.10212393261654
+        },
+        {
+            "k": 3,
+            "Inertia": 33261.641877677466,
+            "Silhouette": 0.1730479603891332,
+            "Davies_Bouldin": 1.7688581394598986
+        },
+        {
+            "k": 4,
+            "Inertia": 30497.074275630544,
+            "Silhouette": 0.13884110337584987,
+            "Davies_Bouldin": 1.8731739317381355
+        },
+        {
+            "k": 5,
+            "Inertia": 28785.143408960757,
+            "Silhouette": 0.12622160409220853,
+            "Davies_Bouldin": 1.8398575011629756
+        },
+        {
+            "k": 6,
+            "Inertia": 27448.85929541739,
+            "Silhouette": 0.11981423780149952,
+            "Davies_Bouldin": 1.8022819548075872
+        }
+    ],
+    "gmm_k4_eval": {
+        "Silhouette": 0.04811779552790096,
+        "Davies_Bouldin": 2.731689406504893
     },
     "cluster_stats": {
         "Pre_Semester_GPA": {
@@ -120,16 +245,16 @@
         }
     },
     "name_map": {
-        "0": "Cluster 0: Usuarios Tácticos Selectivos (Buen GPA / Baja Diversidad)",
-        "1": "Cluster 1: Power Users Académicos (Máxima Retención / Alto Rendimiento)",
-        "2": "Cluster 2: Vulnerables Hiper-Dependientes (Hiper-IA / Alta Ansiedad)",
-        "3": "Cluster 3: Estudiantes en Rezago Previo (Bajo GPA Histórico / Nivelación)"
+        "0": "Usuarios Tácticos Selectivos (Buen GPA / Uso Moderado)",
+        "1": "Power Users Académicos (Máxima Retención & GPA)",
+        "2": "Vulnerables Hiper-Dependientes (Alta IA & Ansiedad)",
+        "3": "Estudiantes en Rezago Previo (Nivelación Necesaria)"
     },
     "counts": {
-        "Cluster 0: Usuarios Tácticos Selectivos (Buen GPA / Baja Diversidad)": 15010,
-        "Cluster 1: Power Users Académicos (Máxima Retención / Alto Rendimiento)": 14554,
-        "Cluster 3: Estudiantes en Rezago Previo (Bajo GPA Histórico / Nivelación)": 12976,
-        "Cluster 2: Vulnerables Hiper-Dependientes (Hiper-IA / Alta Ansiedad)": 7460
+        "Usuarios Tácticos Selectivos (Buen GPA / Uso Moderado)": 15010,
+        "Power Users Académicos (Máxima Retención & GPA)": 14554,
+        "Estudiantes en Rezago Previo (Nivelación Necesaria)": 12976,
+        "Vulnerables Hiper-Dependientes (Alta IA & Ansiedad)": 7460
     },
     "pca_variance": [
         0.25381426805612206,
