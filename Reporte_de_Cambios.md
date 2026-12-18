@@ -1,39 +1,55 @@
-# Reporte de Cambios y Mejoras (v1.0 → v2.0)
+# Reporte Completo de Cambios del Proyecto (v1.0 → v3.0)
 
-Este documento detalla todas las mejoras implementadas sobre el proyecto original para resolver las limitaciones detectadas en la versión inicial y habilitar su despliegue interactivo.
+**Repositorio:** https://github.com/jovapac123/impacto-ia-educacion-superior  
+**Última actualización:** Diciembre 2026
 
 ---
 
-## 1. Resumen Comparativo (Antes vs. Después)
+## 1. Línea de Evolución del Proyecto
 
-| Área | Versión v1.0 (Inicial) | Versión v2.0 (Actual) | Impacto / Mejora |
+| Versión | Hito Principal | Alcance y Aportación |
+| :--- | :--- | :--- |
+| **v1.0** | **Base Analítica Inicial y Presentación** | Modelado base sobre `50,000` registros (`execute_analysis.py`), generación de 5 gráficas, reporte académico (`Reporte_Machine_Learning_IA_Educativa.md`) y presentación ejecutiva en PowerPoint (`Presentacion_Impacto_IA_Educacion_Superior.pptx`). |
+| **v2.0** | **Expansión ML, XAI y App Web** | Ingeniería de características (`AI_Ratio`, `Total_Effort_Hours`, `GPA_Change`), Regresión Multi-Target (`Skill_Retention_Score`, `GPA_Change`), Clasificación balanceada (`Recall` subió de `45.7%` a `67.6%`), Clasificación multiclase de *Burnout*, Explicabilidad (`permutation_importance`), Clustering comparativo (`K-Means` vs. `GMM`), serialización en `models/*.joblib` e interfaz web en **Streamlit** (`app.py`). |
+| **v3.0** | **Integración de Dataset Longitudinal de Ingeniería** | Incorporación del dataset real de 16 semanas (`engineering_ai_weekly.xlsx`, `2,048` registros / `128` alumnos), pipeline con validación agrupada por estudiante (`GroupShuffleSplit`), nuevo módulo en `app.py`, 5 nuevas gráficas y reportes comparativos de mejora. |
+
+---
+
+## 2. Comparativa Técnica de Cambios (Antes vs. Después)
+
+| Área | Estado Inicial (v1.0) | Estado Actual (v3.0) | Mejora Lograda |
 | :--- | :--- | :--- | :--- |
-| **Variables (*Features*)** | 16 columnas crudas sin transformaciones derivadas. | +3 variables nuevas (`Total_Effort_Hours`, `AI_Ratio`, `GPA_Change`). | Captura la proporción de delegación a IA y el cambio neto de GPA. |
-| **Regresión** | 1 solo objetivo (`Weekly_GenAI_Hours`), sin ajuste de hiperparámetros. | **3 objetivos**: `Weekly_GenAI_Hours` (con `RandomizedSearchCV`), `Skill_Retention_Score` y `GPA_Change`. | Se alcanza **$R^2 = 0.4156$** en `GPA_Change` y **$R^2 = 0.2220$** en retención. |
-| **Clasificación Binaria** | Sin balanceo de clases (Recall = 45.7%–46.9%, F1 = 56.6%–57.1%). | `class_weight='balanced'` + validación cruzada 3-fold CV AUC. | **Recall sube a 67.63%** (+21.9 pts) y **F1 sube a 60.68%**. |
-| **Clasificación Multiclase** | No existía. | Predicción de `Burnout_Risk_Level` (`Low`, `Medium`, `High`). | Accuracy = 51.61%, F1-Macro = 52.08% en 3 clases balanceadas. |
-| **Explicabilidad (XAI)** | Caja negra (sin análisis de importancia de variables en clasificación). | `permutation_importance` + gráfica `explicabilidad_importancia_variables.png`. | Identifica `Weekly_GenAI_Hours` y `Total_Effort_Hours` como factores clave. |
-| **Clustering** | Solo `K-Means` con $k=4$ fijo, sin métricas formales guardadas. | Evaluación $k=2..6$ (Silueta + Davies-Bouldin) y comparación contra `GMM`. | Demuestra que `K-Means` supera a `GMM` (Silueta 0.1388 vs. 0.0481) y genera `clustering_evaluacion_k.png`. |
-| **Despliegue / Producto** | Solo scripts batch de consola. | Serialización en `models/*.joblib` + app web en **Streamlit** (`app.py`). | Cualquier docente o estudiante puede simular casos en tiempo real. |
+| **Datasets Soportados** | 1 dataset transversal (`50,000` filas). | **2 datasets complementarios**: Transversal (`50,000` filas) + Longitudinal Ingeniería (`2,048` filas / 16 semanas). | Visión macro institucional + seguimiento micro semanal en aula. |
+| **Ingeniería de Variables** | 16 columnas originales. | +Variables derivadas (`Total_Effort_Hours`, `AI_Ratio`, `GPA_Change`, `High_Performance`, agregaciones longitudinales por alumno). | Mayor capacidad predictiva y métricas de proceso semanal. |
+| **Regresión** | 1 objetivo (`Weekly_GenAI_Hours`, $R^2 = 0.083$). | **4 objetivos**: `Weekly_GenAI_Hours` ($R^2 = 0.085$), `Skill_Retention_Score` ($R^2 = 0.222$), `GPA_Change` ($R^2 = 0.416$) y `Assignment Score` ($R^2 = 0.336$, `MAE = 7.48`). | Predicción directa del impacto académico y calificación semanal. |
+| **Clasificación** | Binaria sin balanceo (`Recall = 45.7%`, `AUC = 0.809`). | Binaria balanceada (`Recall = 67.6%`), Multiclase de Burnout (`51.6%` Acc / 3 clases) y Alto Desempeño en Ingeniería (`F1 = 74.16%`, `AUC = 0.8495`). | Detección temprana mucho más sensible y equilibrada. |
+| **Explicabilidad (XAI)** | Sin análisis de importancia por permutación. | `permutation_importance` en ambos datasets + gráficas exportadas. | Demuestra que el refinamiento de *prompts* (`0.4791`) supera a la cantidad de consultas (`0.0500`). |
+| **Clustering** | `K-Means` ($k=4$, Silueta `0.1388`). | Comparación `K-Means` vs `GMM`, evaluación $k=2..6$ con Silueta y Davies-Bouldin, y Clustering Longitudinal ($k=3$, **Silueta `0.2733`**). | Duplica la cohesión de los arquetipos estudiantiles. |
+| **Despliegue / Producto** | Scripts de consola únicamente. | **Aplicación web dual en Streamlit** (`app.py`) conectada a `9` archivos `.joblib` en `models/`. | Simulación interactiva en tiempo real para docentes y alumnos. |
 
 ---
 
-## 2. Detalle Técnico de Archivos Modificados y Creados
+## 3. Inventario de Archivos Creados y Modificados
 
-### Modificados
-- **`execute_analysis.py`:** Refactorizado completamente para incluir ingeniería de características, tuning con `RandomizedSearchCV`, 3 objetivos de regresión, clasificación binaria balanceada + multiclase de burnout, `permutation_importance`, comparación `KMeans` vs. `GaussianMixture`, exportación de 6 modelos `.joblib` y nuevas gráficas.
-- **`requirements.txt`:** Añadidas las dependencias `joblib>=1.3.0` y `streamlit>=1.30.0`.
-- **`README.md`:** Actualizado con la estructura v2.0 y comandos para lanzar la aplicación web.
-- **`resumen_modelos.json`:** Ampliado con métricas de `multi_reg_results`, `burnout_multiclass`, `xai_top_features`, `clustering_k_eval` y `gmm_k4_eval`.
+### Scripts y Aplicación
+- `execute_analysis.py` *(modificado en v2.0)*: Pipeline completo del dataset de 50,000 estudiantes.
+- `analyze_engineering_dataset.py` *(creado en v3.0)*: Pipeline longitudinal del dataset de Ingeniería (`GroupShuffleSplit`, Regresión, Clasificación, XAI y Clustering).
+- `app.py` *(creado en v2.0, ampliado en v3.0)*: Simulador web interactivo en Streamlit con selector de módulo (General vs. Ingeniería).
+- `create_presentation.py` *(v1.0)*: Generador automático de la presentación `.pptx`.
+- `requirements.txt` *(actualizado en v2.0 y v3.0)*: Incluye `scikit-learn`, `pandas`, `matplotlib`, `seaborn`, `python-pptx`, `joblib`, `streamlit` y `openpyxl`.
 
-### Creados
-- **`app.py`:** Interfaz web interactiva en Streamlit conectada a los 6 modelos serializados en `models/`.
-- **`models/`:**
-  - `reg_hours_model.joblib`
-  - `reg_retention_model.joblib`
-  - `reg_gpa_change_model.joblib`
-  - `clf_harmful_model.joblib`
-  - `clf_burnout_model.joblib`
-  - `clustering_bundle.joblib`
-- **`graficos/explicabilidad_importancia_variables.png`** y **`graficos/clustering_evaluacion_k.png`**.
-- **Documentación:** `Reporte_General.md`, `Reporte_de_Cambios.md` y `Guia_Como_Funciona.md`.
+### Datos, Modelos y Resultados
+- `data/engineering_ai_weekly.xlsx` *(creado en v3.0)*: Dataset longitudinal de Ingeniería (2,048 registros).
+- `models/` *(creado en v2.0, ampliado en v3.0)*:
+  - Módulo General: `reg_hours_model.joblib`, `reg_retention_model.joblib`, `reg_gpa_change_model.joblib`, `clf_harmful_model.joblib`, `clf_burnout_model.joblib`, `clustering_bundle.joblib`.
+  - Módulo Ingeniería: `eng_reg_score_model.joblib`, `eng_clf_high_perf_model.joblib`, `eng_clustering_bundle.joblib`.
+- `resumen_modelos.json` y `resumen_modelos_ingenieria.json`: Métricas exactas de evaluación de todos los experimentos.
+- `graficos/`: `12` visualizaciones a 300 DPI cubriendo EDA, regresión, matrices de confusión, XAI, evaluación de $k$ y proyecciones PCA.
+
+### Documentación y Reportes
+- `README.md`: Documentación principal de instalación y uso.
+- `Reporte_General.md`: Reporte integral del proyecto (v2.0).
+- `Reporte_Dataset_Ingenieria.md`: Análisis y métricas específicas del dataset longitudinal de Ingeniería.
+- `Reporte_Implementacion_y_Mejora.md`: Evaluación comparativa de mejora tras implementar el segundo dataset.
+- `Guia_Como_Funciona.md`: Arquitectura técnica y guía de ejecución paso a paso.
+- `Reporte_de_Cambios.md`: Este registro histórico consolidado de cambios (v1.0 → v3.0).
